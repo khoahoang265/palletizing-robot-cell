@@ -1,0 +1,167 @@
+;==============================================================================
+;  CHUONG TRINH THAT - ROBOT NACHI MZ07
+;  Program No. 5   |   Ten: "GAP VAT"   |   21 STEPS
+;  Controller: Nachi FD   |   Unit: UNIT1 / MI: W7O7-01
+;
+;  NGUON: chep lai tu anh chup man hinh Teach Pendant (12/04/2026, 12:44-12:46)
+;  Day la NOI DUNG THUC TE dang chay tren robot, khong phai ban gia dinh.
+;==============================================================================
+
+;------------------------------------------------------------------------------
+;  DIEU KIEN CHUYEN DONG MAC DINH (dong tieu de tren pendant)
+;------------------------------------------------------------------------------
+;     300 mm/s   LIN   A8   T1   S1
+;
+;  Doc cot:
+;     300 mm/s = toc do mac dinh
+;     LIN      = kieu noi suy (LIN = duong thang, JOINT = chuyen dong khop)
+;     A8       = muc do chinh xac vi tri (accuracy) - xem ghi chu [3]
+;     T1       = Tool so 1
+;     S1/S2    = so hieu dieu kien bo sung  (can xac nhan lai tren pendant)
+;
+;  Override khi chup anh: 50%
+;==============================================================================
+
+
+;==============================================================================
+;  NOI DUNG CHUONG TRINH
+;==============================================================================
+;
+; Step | Lenh                        | Toc do / Kieu     | Ghi chu cua pendant
+;------+-----------------------------+-------------------+----------------------
+   0   [START]
+   1   REM["GAP VAT"]                                      FN99 ;Comment
+   2   CALLP[9011](HAND OPEN)                              FN80 ;Program call
+   3   WAIT I[I10]                                         FN525;Wait input cond
+   4          50.0 %    JOINT  A8  T1
+   5          50.0 %    JOINT  A1  T1   S2
+   6          10.0 mm/s LIN    A1  T1   S2
+   7   CALLP[9012](HAND CLOSE)                             FN80 ;Program call
+   8          10.0 mm/s LIN    A1  T1   S2
+   9          50.0 %    JOINT  A8  T1
+  10          50.0 %    JOINT  A8  T1
+  11          50.0 %    JOINT  A1  T1   S2
+  12          10.0 mm/s LIN    A8  T1
+  13   CALLP[9011](HAND OPEN)                              FN80 ;Program call
+  14          50.0 %    JOINT  A8  T1
+  15          50.0 %    JOINT  A8  T1
+  16          50.0 %    JOINT  A8  T1
+  17   SET[O13]                                            FN22 ;Output signal set
+  18   DELAY[1]                                            FN60 ;Timer delay
+  19   RESET[O13]                                          FN04 ;Output signal reset
+  20          50.0 %    JOINT  A1  T1   S2
+  21   [END]                                               FN92 ;End
+
+;==============================================================================
+
+
+;==============================================================================
+;  DIEN GIAI TUNG GIAI DOAN
+;==============================================================================
+;
+;  Step 1        : Ghi chu ten chuong trinh "GAP VAT"
+;
+;  Step 2        : Mo tay gap TRUOC khi cho lenh
+;                  -> dam bao robot luon bat dau chu ky voi tay gap mo
+;
+;  Step 3        : WAIT I[I10]  <-- DIEM BAT TAY VOI PLC
+;                  Robot dung cho tai day cho den khi PLC dat Y89 = ON.
+;                  Day chinh la tin hieu "Nachi_Start" trong bang I/O.
+;
+;  Step 4 - 6    : Di chuyen den vi tri GAP
+;                  4 : JOINT 50%  A8  - di chuyen tho, nhanh (roi Home)
+;                  5 : JOINT 50%  A1  - tiep can, chinh xac cao
+;                  6 : LIN 10mm/s A1  - ha THANG xuong vi tri gap, rat cham
+;
+;  Step 7        : CALLP[9012] HAND CLOSE - dong tay gap, kep san pham
+;
+;  Step 8        : LIN 10mm/s A1 - nhac THANG len, van rat cham
+;                  (tranh keo le san pham tren mat ban)
+;
+;  Step 9 - 12   : Di chuyen den vi tri THA tren bang tai
+;                  9,10 : JOINT 50% A8 - di chuyen tu do, nhanh va muot
+;                  11    : JOINT 50% A1 - tiep can vi tri tha, chinh xac cao
+;                  12      : LIN 10mm/s   - ha THANG xuong mat bang tai
+;
+;  Step 13       : CALLP[9011] HAND OPEN - mo tay gap, tha san pham
+;
+;  Step 14 - 16  : Rut ra va VE VI TRI HOME
+;                  <-- PHAI hoan tat truoc khi phat O13 (xem ghi chu [1])
+;
+;  Step 17       : SET[O13]      - bao PLC: da hoan tat chu ky  --> X6C
+;  Step 18       : DELAY[1]      - giu tin hieu 1 giay
+;  Step 19       : RESET[O13]    - nha tin hieu (dang XUNG, khong giu muc)
+;
+;  Step 20       : Ve vi tri cuoi, do chinh xac A1
+;  Step 21       : [END] - ket thuc, quay lai cho lenh o Step 3
+;==============================================================================
+
+
+;==============================================================================
+;  CHUONG TRINH CON
+;==============================================================================
+;
+;  Program No. 9011  -  "HAND OPEN"   : mo tay gap khi nen
+;  Program No. 9012  -  "HAND CLOSE"  : dong tay gap khi nen
+;
+;  Hai chuong trinh con nay chua lenh dieu khien van khi nen va thoi gian tre
+;  can thiet cho xy-lanh. Tach rieng thanh chuong trinh con la cach lam DUNG:
+;    - Sua thoi gian tre 1 lan, ap dung cho moi vi tri goi
+;    - Doi loai tay gap chi can sua 2 chuong trinh con, khong dong den quy dao
+;    - Chuong trinh chinh doc de hieu hon
+;==============================================================================
+
+
+;==============================================================================
+;  GHI CHU KY THUAT
+;==============================================================================
+;
+;  [1] TRAT TU O13 LA DIEM AN TOAN QUAN TRONG NHAT
+;      Robot ve HOME o Step 14-16 TRUOC KHI phat O13 o Step 17.
+;      Neu dao nguoc thu tu, PLC se cho bang tai chay trong luc tay gap
+;      con nam trong vung tha  ->  va cham co khi.
+;      Day chinh la cach INTERLOCK #2 duoc thuc thi o phia robot.
+;
+;  [2] O13 LA XUNG, KHONG PHAI MUC GIU
+;      SET (Step 17) -> DELAY 1s (Step 18) -> RESET (Step 19).
+;      Do dai 1 giay du dai de PLC (chu ky quet ~10-50ms) bat duoc chac chan.
+;      Sau khi RESET, tin hieu ve 0 nen chu ky sau khong bi hieu nham.
+;
+;  [3] MUC CHINH XAC A1 vs A8
+;      Nachi FD dung thang do accuracy tu A1 (chinh xac nhat, robot dung han
+;      tai diem) den A8 (tho nhat, robot cat goc va chay muot qua diem).
+;
+;        A1 - dung tai Step 5, 6, 8, 11, 20 : cac diem GAP/THA va tiep can
+;             -> can dung dung vi tri, sai so nho
+;        A8 - dung tai Step 4, 9, 10, 12-16 : cac doan DI CHUYEN TU DO
+;             -> khong can chinh xac, cho robot cat goc de chay nhanh & muot
+;
+;      Day la ky thuat toi uu chu ky quan trong: neu dat A1 cho tat ca cac
+;      diem, robot phai dung han tai moi diem -> chu ky cham hon dang ke.
+;
+;  [4] TOC DO 10 mm/s TAI CAC DOAN HA/NANG
+;      Step 6, 8, 12 dung LIN 10 mm/s - rat cham.
+;      Ly do: cac doan tiep xuc voi san pham can cham de giam rung,
+;      tang do chinh xac dat va tranh lam xe dich san pham.
+;      Cac doan con lai chay JOINT 50% de bu lai thoi gian.
+;
+;  [5] NOI SUY LIN vs JOINT
+;      LIN   (Step 6, 8, 12) : robot di theo DUONG THANG
+;                              -> bat buoc cho cac doan ha/nang thang dung
+;      JOINT (cac step con lai): robot di theo quy dao khop, nhanh hon
+;                              -> dung cho di chuyen tu do trong khong gian trong
+;==============================================================================
+
+
+;==============================================================================
+;  CAC DIEM CAN XAC NHAN LAI TREN PENDANT
+;==============================================================================
+;
+;  Cac muc duoi day khong doc ro duoc tu anh chup, can mo pendant kiem tra:
+;
+;    - Y nghia cot S1 / S2 tren dong dieu kien chuyen dong
+;    - Toa do cu the cua cac diem day (khong hien thi trong che do list)
+;    - To hop bit Y81/Y82 -> I02/I03 tuong ung voi Program No. 5
+;      (2 bit chi ma hoa duoc 0-3; can xem man hinh cai dat External Signal
+;       cua controller de biet trong so tung bit va cach chon Program 5)
+;==============================================================================

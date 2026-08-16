@@ -1,0 +1,61 @@
+# ==============================================================
+#  .gitignore — Palletizing robot cell
+# ==============================================================
+
+# --- Mitsubishi GX Works2 / GX Developer ---
+*.gxw.bak
+*.gpj.bak
+Resource/
+*.wpg
+*.wcd
+*.bak
+Backup/
+
+# --- Mitsubishi GT Designer3 ---
+*.GTX.bak
+*.G1E
+GTD3_Backup/
+
+# --- Mitsubishi RT ToolBox2 / RT ToolBox3 ---
+*.rtb.bak
+Backup/
+Temp/
+*.log
+
+# --- Nachi FD / AX teach pendant ---
+*.tmp
+*.old
+
+# --- Hệ điều hành ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# --- Trình soạn thảo ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Thư mục build của GitHub Pages ---
+_site/
+site/__pycache__/
+
+# --- File tạm & lưu trữ ---
+*.zip
+*.rar
+*.7z
+~$*
+
+# ==============================================================
+#  TÀI LIỆU GỐC CHỨA THÔNG TIN CÁ NHÂN
+#  Không commit file báo cáo gốc (.pdf / .docx) vào repository.
+# ==============================================================
+reference/*.pdf
+reference/*.docx
