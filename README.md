@@ -10,6 +10,8 @@
 
 [![Xem video vận hành hệ thống](docs/media/cell-demo-poster.jpg)](docs/media/cell-demo.mp4)
 
+
+
 *Chu trình đầy đủ: Nachi gắp phôi → băng tải trung chuyển → Mitsubishi xếp pallet. 2 phút 21 giây · 960×540 · 12 MB*
 
 ---
